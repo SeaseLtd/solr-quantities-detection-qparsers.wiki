@@ -9,7 +9,7 @@ TODO: quantity class representation
 
 Sometimes, quantities have a special meaning within an application context, especially in a search application like e-commerce shops where products are identified by dimensions 
 
-![Quantity (Martin Fowler)](http://www.dsc.ufcg.edu.br/~jacques/cursos/map/recursos/fowler-ap/Analysis%20Pattern%20Quantity.htm)
+![Quantity (Martin Fowler)](http://www.dsc.ufcg.edu.br/~jacques/cursos/map/recursos/fowler-ap/Analysis%20Pattern%20Quantity_files/quantityClass.gif)
 
 Let's take a random example from the above list: a shop selling beer.   
 As you can imagine, beer is offered in several containers (e.g. cans, bottles); each of them is available in several sizes (e.g. 25cl, 50cl, 75cl).      
