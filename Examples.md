@@ -83,10 +83,12 @@ The gap attribute has two attributes; since the generated queries depend on thos
 
 Values of "input query" and "q" are omitted because are always the same (see the previous example):
 
-|value| mode | bq                              | bf                                       |
-|---  | -----| ------------------------------- |------------------------------------------| 
-|10   | PIVOT| voltage:120 voltage:[110 TO 130]| recip(abs(sub(voltage,120)),1,1000,1000) |
-|10   | MIN  | voltage:120 voltage:[120 TO 130]| recip(abs(sub(voltage,120)),1,1000,1000) |
-|0    | MIN  | voltage:120 voltage:[120 TO *]  | recip(abs(sub(voltage,120)),1,1000,1000) |
-|10   | MAX  | voltage:120 voltage:[110 TO 120]| recip(abs(sub(voltage,120)),1,1000,1000) |
-|0    | MAX  | voltage:120 voltage:[0 TO 120]  | recip(abs(sub(voltage,120)),1,1000,1000) |
+|value| mode | bq                              | bf                                            |
+|---  | -----| ------------------------------- |-----------------------------------------------| 
+|10   | PIVOT| voltage:120 <br/>voltage:[110 TO 130]| recip(abs(sub(voltage,120)),1,1000,1000) |
+|10   | MIN  | voltage:120 <br/>voltage:[120 TO 130]| recip(abs(sub(voltage,120)),1,1000,1000) |
+|0    | MIN  | voltage:120 <br/>voltage:[120 TO *]  | recip(abs(sub(voltage,120)),1,1000,1000) |
+|10   | MAX  | voltage:120 <br/>voltage:[110 TO 120]| recip(abs(sub(voltage,120)),1,1000,1000) |
+|0    | MAX  | voltage:120 <br/>voltage:[0 TO 120]  | recip(abs(sub(voltage,120)),1,1000,1000) |
+
+Note that the PIVOT mode (which is the default) requires a value, differently from MIN and MAX, which assumes 0 if the value is missing.
