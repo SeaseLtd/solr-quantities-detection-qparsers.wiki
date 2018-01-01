@@ -40,3 +40,24 @@ In this example we have two units configured. Both of them declare one single al
 | ----------------- | -------| ----------------------------- |--------| 
 | fridge 125lt 120v | fridge | capacity:125^1.2 voltage:120  | N.A.   |
 | 125lt 120v        | \*:\*  | capacity:125^1.2 voltage:120  | N.A.   |
+
+# Variants
+In this example there's just one unit configured, but we defined several matching variants.    
+
+```js
+    {
+      "voltage": {
+        "unit": "volts",
+        "variants": {
+          "volts": ["v","volt"]
+        }
+      }
+    }
+```
+
+| input query          | q           | bq                            | bf     |
+| -------------------- | ------------| ----------------------------- |--------| 
+| car battery 120v     | car battery | voltage:120                   | N.A.   |
+| car battery 120V     | car battery | voltage:120                   | N.A.   |
+| car battery 120 volts| car battery | voltage:120                   | N.A.   |
+| car battery 120volts | car battery | voltage:120                   | N.A.   |
