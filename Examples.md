@@ -61,3 +61,30 @@ In this example there's just one unit configured, but we defined several matchin
 | car battery 120V     | car battery | voltage:120                   | N.A.   |
 | car battery 120 volts| car battery | voltage:120                   | N.A.   |
 | car battery 120volts | car battery | voltage:120                   | N.A.   |
+
+# Variants and gap
+This is enriching the configuration of the previous example, by adding a gap, therefore enabling range querying.    
+The gap attribute has two attributes; since the generated queries depend on those attributes, the tables below lists the available combination with the corresponding result (in the configuration below the value and mode attributes have just a placeholder).
+
+```js
+    {
+      "voltage": {
+        "unit": "volts",
+        "variants": {
+          "volts": ["v","volt"]
+        },
+        "gap": {
+          "value": $value,
+          "mode": $mode
+        }
+      }
+    }
+```
+
+|gap.value| gap.mode| input query     | q           | bq                              | bf     |
+|---------| --------| ----------------| ------------| ------------------------------- |--------| 
+|10       | PIVOT   | car battery 120v| car battery | voltage:120 voltage:[110 TO 130]| N.A.   |
+|10       | MIN     | car battery 120v| car battery | voltage:120 voltage:[120 TO 130]| N.A.   |
+|0        | MIN     | car battery 120v| car battery | voltage:120 voltage:[120 TO *]  | N.A.   |
+|10       | MAX     | car battery 120v| car battery | voltage:120 voltage:[110 TO 120]| N.A.   |
+|0        | MAX     | car battery 120v| car battery | voltage:120 voltage:[0 TO 120]  | N.A.   |
