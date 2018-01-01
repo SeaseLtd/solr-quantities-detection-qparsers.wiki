@@ -23,6 +23,8 @@ The main idea behind this "quantity" plugin is the following: starting from the 
 * **equivalence exact match**: all bottles with a capacity of 0.5 litre (1lt = 100cl)               
 * **equivalence range match**: all bottles with a capacity between 0.5 and 1 litre (1lt = 100cl)               
  
+For a quick understanding of how it works, please have a look at the [Configuration](Configuration) and, if you've rush, at the [Examples page](Examples)
+
 ***
 
 [1] https://martinfowler.com/books/ap.html    
