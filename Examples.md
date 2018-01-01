@@ -81,10 +81,12 @@ The gap attribute has two attributes; since the generated queries depend on thos
     }
 ```
 
-|gap.value| gap.mode| input query     | q           | bq                              | bf     |
-|---------| --------| ----------------| ------------| ------------------------------- |--------| 
-|10       | PIVOT   | car battery 120v| car battery | voltage:120 voltage:[110 TO 130]| N.A.   |
-|10       | MIN     | car battery 120v| car battery | voltage:120 voltage:[120 TO 130]| N.A.   |
-|0        | MIN     | car battery 120v| car battery | voltage:120 voltage:[120 TO *]  | N.A.   |
-|10       | MAX     | car battery 120v| car battery | voltage:120 voltage:[110 TO 120]| N.A.   |
-|0        | MAX     | car battery 120v| car battery | voltage:120 voltage:[0 TO 120]  | N.A.   |
+Values of "input query" and "q" are omitted because are always the same (see the previous example):
+
+|gap.value| gap.mode| bq                              | bf                                       |
+|---------| --------| ------------------------------- |------------------------------------------| 
+|10       | PIVOT   | voltage:120 voltage:[110 TO 130]| recip(abs(sub(voltage,120)),1,1000,1000) |
+|10       | MIN     | voltage:120 voltage:[120 TO 130]| recip(abs(sub(voltage,120)),1,1000,1000) |
+|0        | MIN     | voltage:120 voltage:[120 TO *]  | recip(abs(sub(voltage,120)),1,1000,1000) |
+|10       | MAX     | voltage:120 voltage:[110 TO 120]| recip(abs(sub(voltage,120)),1,1000,1000) |
+|0        | MAX     | voltage:120 voltage:[0 TO 120]  | recip(abs(sub(voltage,120)),1,1000,1000) |
