@@ -28,7 +28,8 @@ $ mvn clean install
 At the end the artifact **solr-quantities-detection-qparsers-1.0.jar** will be built under the _target_ folder 
 
 ## Create the configuration 
-You can grab some example under the test/resources directory [1] of the project. Once created, the file **units.json** must be put under the core _conf_ directory. 
+The module configuration is detailed [here](Configuration), you can grab some additional example under the test/resources directory [1] of the project.    
+Once created, the file **units.json** must be put under the core _conf_ directory. 
 
 ## Solr configuration   
 The configuration, within the solrconfig.xml, in places. 
