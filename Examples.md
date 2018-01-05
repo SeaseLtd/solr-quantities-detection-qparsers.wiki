@@ -92,3 +92,62 @@ Values of "input query" and "q" are omitted because are always the same (see the
 |0    | MAX  | voltage:120 <br/>voltage:[0 TO 120]  | recip(abs(sub(voltage,120)),1,1000,1000) |
 
 Note that the PIVOT mode (which is the default) requires a value, differently from MIN and MAX, which assumes 0 if the value is missing.
+
+# Equivalences
+In these examples quantities in the query string use a different unit and therefore need to be converted using an equivalence table.
+
+```js
+{
+  "units" : [
+    {
+      "capacity": {
+        "unit": "lt",
+        "variants": {
+          "lt": ["l","liters","liter"],
+          "cl": ["centiliters"],
+          "ml": ["milliliters"]
+        }
+      }
+    },
+    {
+      "height": {
+        "unit": "cm",
+        "variants": {
+          "mm": [
+            "millimeters"
+          ],
+          "cm": [
+            "centimeters"
+          ],
+          "m": [
+            "mt",
+            "meters"
+          ]
+        },
+        "gap": {
+          "value": 10,
+          "mode": "PIVOT"
+        }
+      }
+    }
+  ],
+  "equivalence.table": [
+    {
+      "cm" : {
+        "mm" : 10,
+        "m" : 0.01
+      },
+      "lt" : {
+        "cl": 100,
+        "ml": 1000
+      }
+    }
+  ]
+}
+```     
+          
+|input query        | q    | bq            | bf                                        |
+|-------------------|-----|----------------|-------------------------------------------| 
+|a bottle of 1.20lt | door | capacity:1.20 | recip(abs(sub(capacity,120)),1,1000,1000) |
+|a bottle of 1200 cl| door | capacity:1.20 | recip(abs(sub(capacity,120)),1,1000,1000) |
+|car 2.10mt         | car  | height:210 height:[200 TO 220]| recip(abs(sub(height,210)),1,1000,1000) |
