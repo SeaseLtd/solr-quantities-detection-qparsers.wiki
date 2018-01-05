@@ -78,6 +78,18 @@ This is the example we will use through this tutorial:
         }
       }
     }
+  ],
+  "equivalence.table": [
+    {
+      "cm" : {
+        "mm" : 10,
+        "m" : 0.01
+      },
+      "lt" : {
+        "cl": 100,
+        "ml": 1000
+      }
+    }
   ]
 }
 ```
@@ -110,3 +122,16 @@ The following table describes the constituent parts of a unit, following the exa
 | gap  | A gap, when declared, enables range querying amount quantities. A gap has a mode (PIVOT, MIN, MAX) and a value, which is required only in case of PIVOT gaps. |
 | boost | An optional boost associated to the unit |  
  
+The other top level section is called "equivalence.table" and contains the equivalence rules between units. The example above reports two different families of rules. As you can see it's possibile to define, for each unit, all the equivalent units with the corresponding conversion factor. For example: 
+
+```json
+ "cm" : {
+      "mm" : 10,
+      "m" : 0.01
+  }
+```
+
+means that a cm (which is the reference name for that unit, see the "units" section) can be converted 
+
+* in millimeters using a conversion factor of 10
+* in meters using a conversion factor of 0.01
