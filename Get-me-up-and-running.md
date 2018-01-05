@@ -29,6 +29,7 @@ At the end the artifact **solr-quantities-detection-qparsers-1.0.jar** will be b
 
 ## Create the configuration 
 The module configuration is detailed [here](Configuration), you can grab some additional example under the test/resources directory [1] of the project.    
+
 Once created, the file **units.json** must be put under the core _conf_ directory. 
 
 ## Solr configuration   
