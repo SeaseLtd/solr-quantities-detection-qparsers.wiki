@@ -16,6 +16,14 @@ https://github.com/spaziocodice/solr-quantities-detection-qparsers/raw/mvn-repo/
         </snapshots>
     </repository>
 </repositories>
+
+...
+
+<dependency>
+    <groupId>com.spaziocodice.labs</groupId>
+    <artifactId>solr-quantities-detection-qparsers</artifactId>
+    <version>1.0</version>
+</dependency>
 ```
 
 ### Build from source
