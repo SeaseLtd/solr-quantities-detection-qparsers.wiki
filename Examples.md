@@ -1,4 +1,4 @@
-#### [Simplest quantity detection](#simplest-quantity-detection)
+#### [Simplest quantity detection](#simplest-quantity-detection-1)
 #### [Boost](#boost-1)
 
 # Simplest quantity detection
