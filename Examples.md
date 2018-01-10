@@ -1,3 +1,6 @@
+#### [Simplest quantity detection](#simplest-quantity-detection)
+#### [Boost](#boost)
+
 # Simplest quantity detection
 In this example we have just one unit with one allowed form. 
 
