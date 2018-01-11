@@ -1,5 +1,21 @@
+Instead of reading a lot of documentation, it's better to list concrete usage scenarios where you could find this plugin useful.   
+
 #### [Simplest quantity detection](#simplest-quantity-detection-1)
+The most trivial thing you can do with this plugin
+
 #### [Boost](#boost-1)
+Each dimension can be associated with a different boost. 
+
+#### [Variants](#variants-1)
+Each unit can be expressed in different forms (e.g. mt,meter,m). 
+
+#### [Variants, gaps](#variants-and-gap)
+Don't boost only the detected quantity but also items that fall within a range (for that quantity)  
+
+#### [Equivalences](#equivalences-1)
+A dimension field is expressed using meters (in index), but the user queried for 120 cm   
+
+***
 
 # Simplest quantity detection
 In this example we have just one unit with one allowed form. 
@@ -25,13 +41,43 @@ Note that
 * after isolating quantities, if the resulting q is empty then is will replaced with a MatchAllDocsQuery (\*:\*) 
 
 # Boost
-In this example we have two units configured. Both of them declare one single allowed form, but the first provides an additional boost factor.
- 
+In this example we have two units configured. Both of them declare one single allowed form / variant, but the first provides an additional boost factor.     
+Please note the different ways to declare a boost. Although the second and the third one could sound verbose at this moment, it is useful for the multi-dimensions scenario described below. 
+
 ```js
     {
       "capacity": {
         "unit": "lt",
         "boost": 1.2
+      },
+      "voltage": {
+        "unit": "v"
+      }
+    }
+```
+
+```js
+    {
+      "capacity": {
+        "unit": "lt",
+        "boost": {
+          "lt": {
+             "value": 1.2
+          }
+        }
+      },
+      "voltage": {
+        "unit": "v"
+      }
+    }
+```
+```js
+    {
+      "capacity": {
+        "unit": "lt",
+        "boost": {
+          "value": 1.2
+        }
       },
       "voltage": {
         "unit": "v"
@@ -101,8 +147,7 @@ In these examples quantities in the query string use a different unit and theref
 
 ```js
 {
-  "units" : [
-    {
+  "units" : {
       "capacity": {
         "unit": "lt",
         "variants": {
@@ -110,9 +155,7 @@ In these examples quantities in the query string use a different unit and theref
           "cl": ["centiliters"],
           "ml": ["milliliters"]
         }
-      }
-    },
-    {
+      },
       "height": {
         "unit": "cm",
         "variants": {
@@ -132,10 +175,8 @@ In these examples quantities in the query string use a different unit and theref
           "mode": "PIVOT"
         }
       }
-    }
-  ],
-  "equivalence.table": [
-    {
+  },
+  "equivalence.table": {
       "cm" : {
         "mm" : 10,
         "m" : 0.01
@@ -145,7 +186,6 @@ In these examples quantities in the query string use a different unit and theref
         "ml": 1000
       }
     }
-  ]
 }
 ```     
           
