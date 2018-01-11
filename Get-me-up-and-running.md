@@ -61,9 +61,9 @@ It will grab the dependency in your local repository.
 The repository contains three plugins: 
 
 ```xml
-    <queryParser name="qty" class="com.spaziocodice.labs.solr.qty.QuantityDetectionQParserPlugin"/>
-    <queryParser name="bqty" class="com.spaziocodice.labs.solr.qty.QuantityDetectionBQParserPlugin"/>
-    <queryParser name="bfqty" class="com.spaziocodice.labs.solr.qty.QuantityDetectionBFParserPlugin"/>   
+<queryParser name="qty" class="com.spaziocodice.labs.solr.qty.QuantityDetectionQParserPlugin"/>
+<queryParser name="bqty" class="com.spaziocodice.labs.solr.qty.QuantityDetectionBQParserPlugin"/>
+<queryParser name="bfqty" class="com.spaziocodice.labs.solr.qty.QuantityDetectionBFParserPlugin"/>   
 ```
 
 In the example above: 
