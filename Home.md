@@ -21,7 +21,8 @@ The main idea behind this "quantity" plugin is the following: starting from the 
 * **exact match**: all bottles with a capacity of 25cl 
 * **range match**: all bottles with a capacity between 50cl and 75cl.
 * **equivalence exact match**: all bottles with a capacity of 0.5 litre (1lt = 100cl)               
-* **equivalence range match**: all bottles with a capacity between 0.5 and 1 litre (1lt = 100cl)               
+* **equivalence range match**: all bottles with a capacity between 0.5 and 1 litre (1lt = 100cl)
+* **assumptions**: when users enter anonymous amounts               
  
 For a quick understanding of how it works, please have a look at the [Configuration](Configuration) and, if you've rush, at the [Examples page](Examples)
 
