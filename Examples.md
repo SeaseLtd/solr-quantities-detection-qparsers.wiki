@@ -18,6 +18,9 @@ A dimension field is expressed using meters (in index), but the user queried for
 #### [Multifields](#multifields-1)
 Two or more fields are using the same unit (e.g. width, height, depth): how to deal with this?
 
+#### [Assumptions](#assumptions-1)
+An amount is detected, without any unit (e.g. fridge 1287). Do we have to consider this a quantity?   
+
 ***
 
 # Simplest quantity detection
@@ -260,3 +263,74 @@ A query like _fridge 1260 cm_ will be translated in:
 * **bq**=height:1260^1.1 height:[1258.5 TO 1261.5] width:1260^0.2 width:[1258.9 TO 1261.1]    
 * **bf**=recip(abs(sub(height,120)),1,1000,1000) recip(abs(sub(width,1260)),1,1000,1000)   
  
+# Assumptions
+The user entered a query which contains amount (or amounts) without any unit at all. If we want to consider this amount a quantity, the following configuration allows to do that.      
+This section is absolutely optional: if it is not declared, there won't be any assumption at all, and "orphan" amounts (i.e. amounts without units) will be ignored.      
+    
+As you can see, we can configure a global rule (the "default" unit), and an additional map where each unit is can be associated with one or more ranges.    
+The global rule is useful in those scenarios where you have just one dimension attribute, but if the schema contains several fields (e.g. capacity, voltage, height), then ranges are a precious hint for "guessing" the target unit.   
+
+```js
+{
+  "units" : {
+    "height": {
+      "unit": "cm",
+      "variants": {
+        "mm": [
+          "millimeters"
+        ],
+        "cm": [
+          "centimeters"
+        ],
+        "m": [
+          "mt",
+          "meters"
+        ]
+      }
+    },
+    "capacity": {
+      "unit": "lt",
+      "variants": {
+        "cl": [
+          "centiliters"
+        ]
+      }
+    },
+    "voltage": {
+      "unit": "volt",
+      "variants": {
+        "volt": [
+          "v",
+          "volts"
+        ]
+      }
+    }
+  },
+  "equivalence.table": {
+      "cm" : {
+        "mm" : 10,
+        "m" : 0.01
+      },
+      "lt" : {
+        "cl": 100,
+        "ml": 1000
+      }
+  },
+  "assumption.table": {
+    "lt": [[0.25,0.50],[0.60,0.75]],
+    "cl": [[250,1000]],
+    "m": [[1.5,3]],
+    "cm": [[1500,3000]],
+    "default" : "volt"
+  }
+}    
+```    
+
+in the example above, the assumption table has been enabled:
+
+* an amount detected in the user query, falling between 0.25-0.50 or 0.60-0.75 is associated to the "lt" unit (and to the capacity field)
+* an amount detected in the query, falling between 250 and 1000 is associated to the "cl" unit
+* ...and so on
+* if the amount doesn't fall within the declared ranges, then a "volt" unit is used 
+
+Note that the ranges must be disjoint   
