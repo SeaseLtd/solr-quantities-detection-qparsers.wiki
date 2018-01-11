@@ -333,4 +333,4 @@ in the example above, the assumption table has been enabled:
 * ...and so on
 * if the amount doesn't fall within the declared ranges, then a "volt" unit is used 
 
-Note that the ranges must be disjoint   
+_IMPORTANT: the ranges must be disjoint   _
