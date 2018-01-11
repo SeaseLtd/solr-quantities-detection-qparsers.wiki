@@ -1,4 +1,4 @@
-Instead of reading a lot of documentation, it's better to list concrete usage scenarios where you could find this plugin useful.   
+If you have rush, here's a concrete usage scenarios list where you can use this plugin.   
 
 #### [Simplest quantity detection](#simplest-quantity-detection-1)
 The most trivial thing you can do with this plugin
@@ -14,6 +14,9 @@ Don't boost only the detected quantity but also items that fall within a range (
 
 #### [Equivalences](#equivalences-1)
 A dimension field is expressed using meters (in index), but the user queried for 120 cm   
+
+#### [Multifields](#multifields-1)
+Two or more fields are using the same unit (e.g. width, height, depth): how to deal with this?
 
 ***
 
@@ -143,7 +146,7 @@ Values of "input query" and "q" are omitted because are always the same (see the
 Note that the PIVOT mode (which is the default) requires a value, differently from MIN and MAX, which assumes 0 if the value is missing.
 
 # Equivalences
-In these examples quantities in the query string use a different unit and therefore need to be converted using an equivalence table.
+In this example, quantities in the query string use a different unit and therefore need to be converted using an equivalence table.
 
 ```js
 {
@@ -194,3 +197,66 @@ In these examples quantities in the query string use a different unit and theref
 |a bottle of 1.20lt | door | capacity:1.20 | recip(abs(sub(capacity,120)),1,1000,1000) |
 |a bottle of 1200 cl| door | capacity:1.20 | recip(abs(sub(capacity,120)),1,1000,1000) |
 |car 2.10mt         | car  | height:210 height:[200 TO 220]| recip(abs(sub(height,210)),1,1000,1000) |
+
+# Multifields
+The scenario is the following: you have three attributes in your schema, which are using (i.e. are expressed) in the same unit. The configuration allows you to define this context, with different weights associated to each field.    
+Note that you can also use one of the features described above (e.g. equivalences, boosts, gaps).   
+In this example, we have two fields using the same unit (cm):      
+     
+* **height**: for height we want a range query with gap of 1.5 in PIVOT mode, and a boost of 1.1     
+* **width**: for width we want a range query with gap of 1.1 in MIN mode, and a boost of 0.2
+
+```js 
+{
+  "units" : {
+      "height,width": {
+        "unit": "cm",
+        "variants": {
+          "mm": [
+            "millimeters"
+          ],
+          "cm": [
+            "centimeters"
+          ],
+          "m": [
+            "mt",
+            "meters"
+          ]
+        },
+        "gap": {
+          "value": 1.5,
+          "mode": "PIVOT",
+          "width": {
+            "value": 1.1,
+            "mode": "MIN"
+          }
+        },
+        "boost": {
+          "value": 1.4,
+          "height": {
+            "value": 1.1
+          },
+          "width": {
+            "value": 0.2
+          }
+        }
+      }
+    },
+    "equivalence.table": {
+      "cm" : {
+        "mm" : 10,
+        "m" : 0.01
+      },
+      "lt" : {
+        "cl": 100,
+        "ml": 1000
+      }
+    }
+} 
+```    
+A query like _fridge 1260 cm_ will be translated in:     
+    
+* **q**=fridge    
+* **bq**=height:1260^1.1 height:[1258.5 TO 1261.5] width:1260^0.2 width:[1258.9 TO 1261.1]    
+* **bf**=recip(abs(sub(height,120)),1,1000,1000) recip(abs(sub(width,1260)),1,1000,1000)   
+ 
