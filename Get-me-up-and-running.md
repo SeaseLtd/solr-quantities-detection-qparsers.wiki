@@ -20,7 +20,7 @@ https://github.com/SeaseLtd/solr-quantities-detection-qparsers/raw/mvn-repo/com/
 ...
 
 <dependency>
-    <groupId>com.spaziocodice.labs</groupId>
+    <groupId>io.sease</groupId>
     <artifactId>solr-quantities-detection-qparsers</artifactId>
     <version>1.0</version>
 </dependency>
