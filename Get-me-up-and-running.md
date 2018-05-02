@@ -52,7 +52,7 @@ You have several alternatives here:
 If you are on the development machine and you downloaded the library as a Maven dependency, you can put this line in the solrconfig.xml:
 
 ```xml
-<lib dir="${user.home}/.m2/repository/com/spaziocodice/labs/solr-quantities-detection-qparsers/1.0/" regex=".*\.jar" />
+<lib dir="${user.home}/.m2/repository/io/sease/labs/solr-quantities-detection-qparsers/1.0/" regex=".*\.jar" />
 ```  
 
 It will grab the dependency in your local repository. 
@@ -61,9 +61,9 @@ It will grab the dependency in your local repository.
 The repository contains three plugins: 
 
 ```xml
-<queryParser name="qty" class="com.spaziocodice.labs.solr.qty.QuantityDetectionQParserPlugin"/>
-<queryParser name="bqty" class="com.spaziocodice.labs.solr.qty.QuantityDetectionBQParserPlugin"/>
-<queryParser name="bfqty" class="com.spaziocodice.labs.solr.qty.QuantityDetectionBFParserPlugin"/>   
+<queryParser name="qty" class="io.sease.labs.solr.qty.QuantityDetectionQParserPlugin"/>
+<queryParser name="bqty" class="io.sease.labs.solr.qty.QuantityDetectionBQParserPlugin"/>
+<queryParser name="bfqty" class="io.sease.labs.solr.qty.QuantityDetectionBFParserPlugin"/>   
 ```
 
 In the example above: 
@@ -97,4 +97,4 @@ Note the QParserPlugin identifiers defined in the previous section must be the s
 And that should be all what you need. Enjoy!  
 
 ***   
-[1]  https://github.com/spaziocodice/solr-quantities-detection-qparsers/tree/master/src/test/resources   
+[1]  https://github.com/SeaseLtd/solr-quantities-detection-qparsers/tree/master/src/test/resources   
