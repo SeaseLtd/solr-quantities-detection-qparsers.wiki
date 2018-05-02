@@ -2,14 +2,14 @@
 Get the jar file in one of the following ways: 
  
 ### Download
-https://github.com/spaziocodice/solr-quantities-detection-qparsers/raw/mvn-repo/com/spaziocodice/labs/solr-quantities-detection-qparsers/1.0/solr-quantities-detection-qparsers-1.0.jar 
+https://github.com/SeaseLtd/solr-quantities-detection-qparsers/raw/mvn-repo/com/spaziocodice/labs/solr-quantities-detection-qparsers/1.0/solr-quantities-detection-qparsers-1.0.jar 
 
 ### Through Maven 
 ```xml
 <repositories>
     <repository>
         <id>solr-quantities-detection-qparsers-mvn-repo</id>
-        <url>https://raw.github.com/spaziocodice/solr-quantities-detection-qparsers/mvn-repo/</url>
+        <url>https://raw.github.com/SeaseLtd/solr-quantities-detection-qparsers/mvn-repo/</url>
         <snapshots>
             <enabled>true</enabled>
             <updatePolicy>always</updatePolicy>
